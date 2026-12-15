@@ -1,0 +1,13 @@
+---
+import { SITE } from '../site.config';
+const updatedDay = new Date(SITE.updated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<section id="cv" class="endmatter avail" aria-labelledby="avail-h">
+  <h2 id="avail-h" class="smallcaps-h">Code and data availability</h2>
+  {SITE.showThesisPdfs ? (
+    <p>Code: <a href={SITE.github}>github.com/NarenKarthikBM</a>. Full record: <a href={SITE.cvPath}>CV (PDF)</a>. Thesis documents: <a href="/Naren_Karthik_BM_thesis_synopsis.pdf">synopsis</a> and <a href="/Naren_Karthik_BM_thesis_midterm_report.pdf">mid-term report</a> (both PDF, unpublished, 2026); Figures 1 to 3 come from the report.</p>
+  ) : (
+    <p>Code: <a href={SITE.github}>github.com/NarenKarthikBM</a>. Full record: <a href={SITE.cvPath}>CV (PDF)</a>. Figures 1 to 3 come from my unpublished mid-term thesis report (2026).</p>
+  )}
+  <p class="stamp">Last updated {updatedDay}.</p>
+</section>

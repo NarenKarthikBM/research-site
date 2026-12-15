@@ -1,0 +1,66 @@
+---
+import { SITE } from '../site.config';
+import Figure from './Figure.astro';
+import validation from '../assets/figures/lup-validation.png';
+import landuse from '../assets/figures/bhopal-landuse.png';
+import workflow from '../assets/figures/thesis-workflow.png';
+
+const kumarp = 'https://home.iiserb.ac.in/~kumarp/pages/about.html';
+const wrf = 'https://www.mmm.ucar.edu/models/wrf';
+const lup = 'https://github.com/NarenKarthikBM/landuse-projector';
+const synopsis = '/Naren_Karthik_BM_thesis_synopsis.pdf';
+const midterm = '/Naren_Karthik_BM_thesis_midterm_report.pdf';
+const fromReport = SITE.showThesisPdfs
+  ? `From the <a href="${midterm}">mid-term report</a>.`
+  : 'From my mid-term thesis report (unpublished).';
+---
+<section id="s1" class="sec" aria-labelledby="s1-h">
+  <h2 id="s1-h" class="h2"><span class="num">1</span> Thesis: future land use for Indian cities</h2>
+  <p class="meta"><i>Future Land-Use Projections for Climate Simulations over Indian Cities.</i> MS thesis, supervised by <a href={kumarp}>Dr Pankaj Kumar</a>, IISER Bhopal. Aug 2026 to now.</p>
+  {SITE.showThesisPdfs ? (
+    <p class="readmore"><b>Read more:</b> <a href={synopsis}>thesis synopsis</a> (PDF, 5 pages) · <a href={midterm}>mid-term report</a> (PDF, 13 pages, Nov 2026) · <a href={lup}>code</a></p>
+  ) : (
+    <p class="readmore"><b>Code:</b> <a href={lup}>landuse-projector on GitHub</a></p>
+  )}
+
+  <h3 class="h3">1.1 Why</h3>
+  <p>When people simulate the future climate of an Indian city with a regional model like <a href={wrf}>WRF</a>, they keep today's land surface. So a city in 2085 gets simulated with its 2020 footprint. The main reason is that nobody has made future land-use maps for India at the scale those runs need.</p>
+  <p>Resolution matters here. Global products are at 1 km or coarser: 10 km maps miss 60 to 97% of the growth seen at 1 km (<a href="https://doi.org/10.1080/24694452.2017.1303357">Li et al., 2017</a>), and 1 km maps miss about a third of the urban area seen at 30 m (<a href="https://doi.org/10.1080/15481603.2022.2110197">Zhuang et al., 2022</a>). A 100 m map puts 100 to 400 cells into each 1 to 2 km model grid box. For India, the only city-scale projection I found is one for Delhi, to 2030, with no SSP scenarios (<a href="https://doi.org/10.1016/j.heliyon.2024.e34662">Jain, 2024</a>).</p>
+
+  <h3 class="h3">1.2 What I'm building</h3>
+  <p>Future land-use maps at 100 m for 124 Indian cities (8 Tier 1 and 116 Tier 2), each an 80 × 80 km box, for 2050 and 2085 under SSP1-1.9, SSP1-2.6, SSP2-4.5 and SSP5-8.5. The maps have five classes (cropland, forest, grassland, water, built-up), start from the <a href="https://doi.org/10.5194/essd-16-1353-2024">GLC_FCS30D</a> 30 m land-cover record, and are driven by 16 factors such as terrain, climate, population, night lights and road access. How much land each class gets comes from <a href="https://doi.org/10.1038/s41597-022-01208-6">1 km scenario maps</a> built on <a href="https://luh.umd.edu/">LUH2</a> for now; LUH3, made for CMIP7, is next.</p>
+
+  <h3 class="h3">1.3 How I test it</h3>
+  <p>The usual models for this job, <a href="https://doi.org/10.1016/j.compenvurbsys.2020.101569">PLUS</a> and <a href="https://doi.org/10.1016/j.landurbplan.2017.09.019">FLUS</a>, were closed Windows programs, so I rewrote both in Python as <a href={lup}>landuse-projector</a>. To test a setup I calibrate it on 2000 to 2010, let it simulate 2010 to 2020, and score it against the real 2020 map with the <a href="https://doi.org/10.1007/s00168-007-0138-2">figure of merit</a>, which only counts cells that actually changed. I do this in eight cities: Bhopal, Indore, Gwalior, Jabalpur, Ujjain, Ahmedabad, Jaipur and Bengaluru, with five random seeds per setting.</p>
+  <Figure
+    src={validation}
+    n={1}
+    alt="Three maps of Bhopal: the simulated 2020 land use, the observed 2020 land use, and a map of hits, misses and false alarms where simulated change is compared with observed change."
+    caption={`Testing a model on Bhopal. Left, the simulated 2020 map; middle, the observed one; right, where the simulated change agrees with the real change. ${fromReport}`}
+  />
+
+  <h3 class="h3">1.4 What I've found so far</h3>
+  <ul>
+    <li>Training the random-forest step on the land-use map itself, instead of on the change between two maps, raised the figure of merit in Bhopal from 0.064 to 0.124, level with a neural network. So much of the neural network's edge came from what it learned from, not how.</li>
+    <li>At 1 km, the figure of merit reaches 0.18 to 0.25, above the 0.10 reported for global 1 km products.</li>
+    <li>Tuned settings beat the baseline in seven of eight cities. That number is optimistic, since I tuned and scored on the same 2020 map, so an independent test is next.</li>
+    <li>In Bhopal, built-up land roughly doubles by 2050 in every scenario except SSP2-4.5 (+52%). Forest gains 4% under SSP1 but loses 29% under SSP5-8.5.</li>
+    <li>Where the growth goes depends on the model: one spreads it along road corridors, the other packs it around the core (Fig. 2). For a climate model that matters as much as the scenario, because it decides which grid boxes become urban.</li>
+  </ul>
+  <Figure
+    src={landuse}
+    n={2}
+    alt="Bhopal land use in 2020 and projected for 2050 and 2085 under SSP5-8.5 from two model setups; red built-up land grows outwards from the city."
+    caption="Bhopal in 2020 (observed) and projected for 2050 and 2085 under SSP5-8.5, by two model setups: LEAS + CARS (top) and ANN + CARS (bottom)."
+  />
+
+  <h3 class="h3">1.5 What's next</h3>
+  <p>An independent test window, a <a href="https://doi.org/10.1080/00401706.1991.10484804">Morris</a> sensitivity screen, scenario demand from LUH3, and a benchmark against other cellular-automaton, machine-learning and deep-learning projectors. Their mistakes will shape a new model. The last stage is the reason for all of this: running <a href={wrf}>WRF</a> with and without future land use, to see how much it changes a city's simulated climate.</p>
+  <Figure
+    src={workflow}
+    wide={false}
+    n={3}
+    alt="Workflow of the thesis in five stages: data, calibration and sensitivity, future maps, method development, and urban climate. Data and calibration steps are completed, maps for all 124 cities are in progress, and the method development and WRF stages are planned."
+    caption={`Where the thesis stands. Green is done, yellow is in progress, white is planned. ${fromReport}`}
+  />
+</section>

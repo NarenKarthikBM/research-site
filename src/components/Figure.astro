@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  n: number;
+  /** Caption text after "Figure n |". May contain inline HTML (links, italics). */
+  caption: string;
+  /** Break out to the wide column on large screens. Set false for tall diagrams. */
+  wide?: boolean;
+}
+
+const { src, alt, n, caption, wide = true } = Astro.props;
+---
+<figure class={wide ? undefined : 'narrow'}>
+  <Image
+    src={src}
+    alt={alt}
+    widths={[...new Set([640, 780, 1200, 1560].filter((w) => w < src.width).concat(Math.min(src.width, 1560)))]}
+    sizes={wide ? '(min-width: 1288px) 1160px, 90vw' : '(min-width: 908px) 780px, 90vw'}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="cap"><b>Figure {n} |</b> <Fragment set:html={caption} /></figcaption>
+</figure>

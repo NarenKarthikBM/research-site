@@ -1,0 +1,37 @@
+---
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource/courier-prime/400.css';
+import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+import Masthead from '../components/Masthead.astro';
+import Abstract from '../components/Abstract.astro';
+import Thesis from '../components/Thesis.astro';
+import OtherProjects from '../components/OtherProjects.astro';
+import Software from '../components/Software.astro';
+import Education from '../components/Education.astro';
+import Conferences from '../components/Conferences.astro';
+import Beyond from '../components/Beyond.astro';
+import Availability from '../components/Availability.astro';
+---
+<BaseLayout title={SITE.title} description={SITE.description} path="/">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="runhead">
+    <span class="label">Research profile</span>
+    <nav aria-label="Main">
+      <a href="#s1">Thesis</a><a href="#s2">Projects</a><a href="#s3">Software</a><a href="#s4">Education</a><a href="#s5">Conferences</a><a href={SITE.cvPath}>CV</a>
+    </nav>
+  </header>
+  <main id="main">
+    <Masthead />
+    <Abstract />
+    <Thesis />
+    <OtherProjects />
+    <Software />
+    <Education />
+    <Conferences />
+    <Beyond />
+    <Availability />
+  </main>
+</BaseLayout>

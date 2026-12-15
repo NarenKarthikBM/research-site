@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+*.zip
+thesis-docs/
+.DS_Store
+
+# Private working notes: kept locally, never in the public repo
+BRIEF.md
+content-notes.md
+SUMMARY.md
+docs/
+archive/
+.claude/

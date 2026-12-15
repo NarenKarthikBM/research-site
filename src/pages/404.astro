@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+---
+<BaseLayout
+  title={`Page not found · ${SITE.name}`}
+  description="This page doesn't exist on Naren Karthik B M's research site."
+  path="/404"
+  noindex
+>
+  <main class="nf">
+    <p class="nf-code">404</p>
+    <h1>This page doesn't exist.</h1>
+    <p><a href="/">Go to the home page</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(html) {
+    background: #fff;
+    color: #1a1a1a;
+  }
+  :global(body) {
+    margin: 0;
+    font-family: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  .nf {
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 18vh 1.5rem 4rem;
+  }
+  .nf-code {
+    margin: 0 0 0.5rem;
+    color: #a8161a;
+    letter-spacing: 0.08em;
+  }
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  a {
+    color: #a8161a;
+    text-underline-offset: 0.15em;
+  }
+  a:focus-visible {
+    outline: 2px solid #a8161a;
+    outline-offset: 3px;
+  }
+</style>
