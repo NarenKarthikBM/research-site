@@ -8,6 +8,7 @@
   --grey-2: #6b6b6b; /* 5.3:1 on white */
   --paper: #f6f5f2;
   --pad: clamp(20px, 5vw, 64px);
+  --col: min(100% - 2 * var(--pad), max(75vw, 780px));
   --serif: 'Newsreader Variable', Newsreader, Georgia, serif;
   --mono: 'Courier Prime', 'Courier New', monospace;
 }
@@ -53,7 +54,7 @@ img { max-width: 100%; height: auto; }
 
 /* Running head */
 .runhead {
-  padding: 14px var(--pad);
+  padding: 14px calc((100% - var(--col)) / 2);
   border-bottom: 2px solid var(--ink);
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
   font-size: 16px;
@@ -61,17 +62,13 @@ img { max-width: 100%; height: auto; }
 .runhead .label { font-variant: small-caps; letter-spacing: .1em; }
 .runhead nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
-/* Text keeps a 780px measure; figures and the software table break out to 1160px on wide screens. */
+/* One column for text and figures: 75% of the viewport on desktop, never below 780px
+   where there is room, and full width minus padding on small screens. Centred. */
 main {
-  --measure: 780px;
-  --wide: 1160px;
-  max-width: calc(var(--wide) + 2 * var(--pad));
-  padding: 56px var(--pad) 96px;
+  width: var(--col);
+  margin-inline: auto;
+  padding: 56px 0 96px;
 }
-main > *:not(.sec), .sec > * { max-width: var(--measure); }
-.sec > figure, .sec > .scroll { max-width: none; }
-.sec > figure.narrow { max-width: var(--measure); }
-figure .cap { max-width: var(--measure); }
 
 /* Masthead */
 .updated { margin: 0 0 14px; font-size: 16px; color: var(--grey-2); font-variant: small-caps; letter-spacing: .1em; }

@@ -47,27 +47,31 @@ for (const width of [320, 375, 768, 1280, 1920]) {
   });
 }
 
-test('desktop: text keeps a 780px measure, figures and table go wide', async () => {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await ctx.newPage();
-  await page.goto(URL_, { waitUntil: 'load' });
-  const w = await page.evaluate(() => {
-    const width = (el) => Math.round(el.getBoundingClientRect().width);
-    return {
-      paras: Math.max(...[...document.querySelectorAll('main p')].map(width)),
-      wideFigs: [...document.querySelectorAll('.sec > figure:not(.narrow)')].map(width),
-      narrowFigs: [...document.querySelectorAll('.sec > figure.narrow')].map(width),
-      caps: Math.max(...[...document.querySelectorAll('figure .cap')].map(width)),
-      table: width(document.querySelector('.sec > .scroll')),
-    };
+for (const width of [1440, 1920]) {
+  test(`desktop ${width}px: text and figures share one column, 75% of the viewport`, async () => {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(URL_, { waitUntil: 'load' });
+    const w = await page.evaluate(() => {
+      const r = (el) => el.getBoundingClientRect();
+      const main = r(document.querySelector('main'));
+      return {
+        main: Math.round(main.width), left: Math.round(main.left), vw: document.documentElement.clientWidth,
+        paras: [...document.querySelectorAll('.sec > p')].map((e) => Math.round(r(e).width)),
+        figs: [...document.querySelectorAll('figure img')].map((e) => Math.round(r(e).width)),
+        table: Math.round(r(document.querySelector('.sec > .scroll')).width),
+        runheadLeft: Math.round(r(document.querySelector('.runhead .label')).left),
+      };
+    });
+    await ctx.close();
+    assert.ok(Math.abs(w.main - 0.75 * width) <= 2, `main ${w.main}px, want ${0.75 * width}`);
+    assert.ok(Math.abs(w.left - (w.vw - w.main) / 2) <= 2, `main not centred (left ${w.left})`);
+    assert.ok(w.paras.every((x) => x === w.main), `paragraphs ${[...new Set(w.paras)]}`);
+    assert.ok(w.figs.length === 4 && w.figs.every((x) => x === w.main), `figures ${w.figs}`);
+    assert.equal(w.table, w.main);
+    assert.ok(Math.abs(w.runheadLeft - w.left) <= 2, `running head starts at ${w.runheadLeft}, column at ${w.left}`);
   });
-  await ctx.close();
-  assert.ok(w.paras <= 780, `paragraph ${w.paras}px wide`);
-  assert.ok(w.caps <= 780, `caption ${w.caps}px wide`);
-  assert.ok(w.wideFigs.length >= 3 && w.wideFigs.every((x) => x === 1160), `wide figures ${w.wideFigs}`);
-  assert.ok(w.narrowFigs.length === 1 && w.narrowFigs[0] <= 780, `narrow figures ${w.narrowFigs}`);
-  assert.equal(w.table, 1160);
-});
+}
 
 test('reduced motion: full name visible right after load', async () => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });

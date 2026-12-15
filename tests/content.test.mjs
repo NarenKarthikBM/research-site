@@ -59,13 +59,13 @@ test('no link to the thesis synopsis or mid-term report', () => {
 });
 
 test('key facts are present', () => {
-  for (const s of ['0.064', '0.124', '124 Indian cities', 'SSP5-8.5', 'TROPMET 2026']) {
+  for (const s of ['124 Indian cities', 'SSP5-8.5', 'TROPMET 2026']) {
     assert.ok(text.includes(s), `missing "${s}"`);
   }
 });
 
 test('no overclaims', () => {
-  for (const s of ['PyTorch', 'TensorFlow', 'HPC', 'Downloads', 'pypistats']) assert.ok(!text.includes(s), `found "${s}"`);
+  for (const s of ['PyTorch', 'TensorFlow', 'HPC', 'Downloads', 'pypistats', '9.29', '0.064', '0.124', 'seven of eight']) assert.ok(!text.includes(s), `found "${s}"`);
 });
 
 test('in-page links resolve and CV links use the shipped PDF', () => {
