@@ -67,7 +67,7 @@ for (const width of [1440, 1920]) {
     assert.ok(Math.abs(w.main - 0.75 * width) <= 2, `main ${w.main}px, want ${0.75 * width}`);
     assert.ok(Math.abs(w.left - (w.vw - w.main) / 2) <= 2, `main not centred (left ${w.left})`);
     assert.ok(w.paras.every((x) => x === w.main), `paragraphs ${[...new Set(w.paras)]}`);
-    assert.ok(w.figs.length === 4 && w.figs.every((x) => x === w.main), `figures ${w.figs}`);
+    assert.ok(w.figs.length === 3 && w.figs.every((x) => x === w.main), `figures ${w.figs}`);
     assert.equal(w.table, w.main);
     assert.ok(Math.abs(w.runheadLeft - w.left) <= 2, `running head starts at ${w.runheadLeft}, column at ${w.left}`);
   });

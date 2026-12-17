@@ -43,7 +43,7 @@ test('sections are labelled by their headings', () => {
 
 test('every <img> has a non-empty alt', () => {
   const imgs = [...doc.querySelectorAll('img')];
-  assert.ok(imgs.length >= 4);
+  assert.ok(imgs.length >= 3);
   for (const img of imgs) assert.ok(norm(img.getAttribute('alt')).length > 10, img.outerHTML);
 });
 
@@ -59,13 +59,13 @@ test('no link to the thesis synopsis or mid-term report', () => {
 });
 
 test('key facts are present', () => {
-  for (const s of ['124 Indian cities', 'SSP5-8.5', 'TROPMET 2026']) {
+  for (const s of ['122 Indian cities', '114 Tier 2', '2090', 'SSP5-8.5', 'TROPMET 2026']) {
     assert.ok(text.includes(s), `missing "${s}"`);
   }
 });
 
 test('no overclaims', () => {
-  for (const s of ['PyTorch', 'TensorFlow', 'HPC', 'Downloads', 'pypistats', '9.29', '0.064', '0.124', 'seven of eight']) assert.ok(!text.includes(s), `found "${s}"`);
+  for (const s of ['PyTorch', 'TensorFlow', 'HPC', 'Downloads', 'pypistats', '9.29', '0.064', '0.124', 'seven of eight', '2085', '124 Indian', '116 Tier', '80 × 80', '800 × 800', '93 configurations', '0.094', '0.076', '77 of 114', '1.6 to 2.2', 'night lights', '0.18 to 0.25', '+52%']) assert.ok(!text.includes(s), `found "${s}"`);
 });
 
 test('in-page links resolve and CV links use the shipped PDF', () => {

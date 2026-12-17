@@ -1,7 +1,4 @@
 ---
-import Figure from './Figure.astro';
-import climxtract from '../assets/figures/climxtract.png';
-
 const gh = 'https://github.com/NarenKarthikBM';
 const listing = `potential:  {method: leas, drivers: data/drivers}
 allocation: {method: cars, start: data/lulc_2020.tif}
@@ -12,7 +9,7 @@ $ lup run experiment.yaml`;
 ---
 <section id="s3" class="sec" aria-labelledby="s3-h">
   <h2 id="s3-h" class="h2"><span class="num">3</span> Software</h2>
-  <p class="intro">I publish the tools I build for my own research. The first three below are tested and on PyPI; ClimXtract is still being built.</p>
+  <p class="intro">I publish the tools I build for my own research. All three below are tested and on PyPI.</p>
   <p class="tcap" id="tab1-cap"><b>Table 1 |</b> Packages I maintain.</p>
   <div class="scroll" data-scroll role="region" tabindex="0" aria-labelledby="tab1-cap">
     <table>
@@ -21,16 +18,9 @@ $ lup run experiment.yaml`;
         <tr><th scope="row"><i>landuse-projector</i></th><td>PLUS and FLUS in Python. Same config and seed, same map.</td><td>0.3.1</td><td><a href="https://pypi.org/project/landuse-projector/">PyPI<span class="sr"> page for landuse-projector</span></a>, <a href={`${gh}/landuse-projector`}>GitHub<span class="sr"> repository for landuse-projector</span></a></td></tr>
         <tr><th scope="row"><i>python-cdo-wrapper</i></th><td>Chainable, lazy <a href="https://code.mpimet.mpg.de/projects/cdo">CDO</a> from Python, results as <a href="https://xarray.dev/">xarray</a>.</td><td>1.1.2</td><td><a href="https://pypi.org/project/python-cdo-wrapper/">PyPI<span class="sr"> page for python-cdo-wrapper</span></a>, <a href={`${gh}/python-cdo-wrapper`}>GitHub<span class="sr"> repository for python-cdo-wrapper</span></a></td></tr>
         <tr><th scope="row"><i>cdo-flow</i></th><td>CDO pipelines in YAML or Python, run in parallel, with a record of each run.</td><td>0.2.0</td><td><a href="https://pypi.org/project/cdo-flow/">PyPI<span class="sr"> page for cdo-flow</span></a>, <a href={`${gh}/cdo-flow`}>GitHub<span class="sr"> repository for cdo-flow</span></a></td></tr>
-        <tr><th scope="row"><i>ClimXtract</i></th><td>Downscaled CMIP6 precipitation over India, down to a district.</td><td>in dev.</td><td><a href="https://dlhrp.narenwebworks.in/">Preview<span class="sr"> of ClimXtract</span></a></td></tr>
       </tbody>
     </table>
   </div>
   <p class="tcap listing" id="lst1-cap"><b>Listing 1 |</b> Part of a landuse-projector experiment file, and the one command that runs it.</p>
   <pre data-scroll role="region" tabindex="0" aria-labelledby="lst1-cap"><code>{listing}</code></pre>
-  <Figure
-    src={climxtract}
-    n={4}
-    alt="ClimXtract web app showing a map of India shaded by projected annual mean precipitation for 2050 under SSP2-4.5, with scenario, model and year controls."
-    caption="ClimXtract, still being built: projected annual precipitation for 2050 under SSP2-4.5, averaged over 16 models. I plan to write a paper on it."
-  />
 </section>

@@ -1,12 +1,12 @@
 """Generate the social card and the site icons.
 
 - public/og.png (1200x630), the Open Graph / Twitter card image: name, one-line summary and
-  affiliation on the left; the projected 2085 land-use map of Bhopal (LEAS + CARS panel of the
-  report figure) on the right.
+  affiliation on the left; the observed 2020 land-use map of Bhopal (left panel of the report
+  figure) on the right.
 - public/favicon.svg, public/favicon.ico (16 + 32 px), public/apple-touch-icon.png (180x180):
   a Georgia Bold "N" in the accent red on white.
 
-Run from the repo root:  python3 -I scripts/make-og.py
+Run from the repo root:  python3 -I scripts/make-og.py  (og.png is saved with a 96-colour palette to keep it small)
 """
 from pathlib import Path
 
@@ -27,9 +27,9 @@ SERIF = FONT_DIR / "Georgia.ttf"
 SERIF_ITALIC = FONT_DIR / "Georgia Italic.ttf"
 SERIF_BOLD = FONT_DIR / "Georgia Bold.ttf"
 
-# 2085 / LEAS + CARS panel in the 1378x670 report figure (measured: non-white run).
-PANEL_BOX = (1067, 58, 1329, 320)  # 262 x 262
-SCALE = 2  # categorical raster: integer nearest-neighbour upscale keeps class edges crisp
+# 2020 (observed) panel in the 1378x670 report figure (measured: non-white run).
+PANEL_BOX = (29, 58, 566, 595)  # 537 x 537
+SIDE = 524  # nearest-neighbour resize keeps the categorical class edges crisp
 
 PAD = 64
 
@@ -67,14 +67,14 @@ def make_og() -> None:
     # Map on the right.
     src = Image.open(SRC).convert("RGB")
     panel = src.crop(PANEL_BOX)
-    side = panel.width * SCALE
+    side = SIDE
     panel = panel.resize((side, side), Image.NEAREST)
     map_x = W - PAD + 12 - side
     map_y = (H - side) // 2 - 14
     img.paste(panel, (map_x, map_y))
 
     cap_font = font(SERIF_ITALIC, 20)
-    caption = "Bhopal in 2085, projected"
+    caption = "Bhopal land use, 2020"
     cap_w = draw.textlength(caption, font=cap_font)
     draw.text((map_x + side - cap_w, map_y + side + 10), caption, font=cap_font, fill=MUTED)
 
@@ -117,6 +117,7 @@ def make_og() -> None:
     draw.text((PAD, map_y + side + 10 + 20), foot, font=foot_font, fill=MUTED, anchor="ls")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    img = img.quantize(colors=96, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     img.save(OUT, "PNG", optimize=True)
     print(f"wrote {OUT} {img.size} {OUT.stat().st_size // 1024} KB, name {size}px")
 
