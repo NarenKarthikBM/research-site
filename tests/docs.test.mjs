@@ -8,6 +8,7 @@ import { DIST, ROOT, distFile, loadPage } from './helpers.mjs';
 const DOCS = [
   'docs/thesis/synopsis.pdf',
   'docs/cliwo-presentation.pdf',
+  'docs/cliwo-design-report.pdf',
   'docs/indigis-report.pdf',
   'docs/reservoir-report.pdf',
   'docs/reservoir-slides.pdf',
@@ -24,6 +25,7 @@ const DOCS = [
 // Linked from the site's project and conference entries.
 const LINKED = [
   '/docs/cliwo-presentation.pdf',
+  '/docs/cliwo-design-report.pdf',
   '/docs/indigis-report.pdf',
   '/docs/reservoir-report.pdf',
   '/docs/reservoir-slides.pdf',
