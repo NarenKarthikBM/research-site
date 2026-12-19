@@ -11,5 +11,5 @@ export const SITE = {
   cvPath: '/Naren_Karthik_BM_CV.pdf',
   /** Thesis synopsis and mid-term report PDFs. Off until the supervisor agrees (decision 2026-12-15). */
   showThesisPdfs: false,
-  updated: '2026-12-15',
+  updated: '2026-12-19',
 } as const;

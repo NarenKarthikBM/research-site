@@ -21,7 +21,7 @@ test('section headings appear in order', () => {
     'Other projects',
     'Software',
     'Education and skills',
-    'Conferences, hackathons and service',
+    'Conferences, training, hackathons and service',
     'Beyond research',
     'Code and data availability',
   ];
