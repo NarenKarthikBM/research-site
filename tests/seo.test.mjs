@@ -65,6 +65,8 @@ test('exactly one JSON-LD block with a correct Person', () => {
   assert.ok(person.url);
   assert.ok(person.sameAs.includes(GITHUB), 'sameAs GitHub');
   assert.ok(person.sameAs.includes(LINKEDIN), 'sameAs LinkedIn');
+  assert.ok(person.sameAs.includes('https://orcid.org/0009-0009-0054-1441'), 'sameAs ORCID');
+  assert.equal(person.identifier?.value, '0009-0009-0054-1441', 'ORCID identifier');
   assert.ok(Array.isArray(person.knowsAbout) && person.knowsAbout.length > 0, 'knowsAbout');
   assert.match(person.affiliation?.name ?? '', /Bhopal/);
   assert.ok(graph.some((n) => n['@type'] === 'WebSite'), 'WebSite');

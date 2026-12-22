@@ -52,7 +52,13 @@ const jsonLd = {
       email: [`mailto:${SITE.email}`, `mailto:${SITE.emailPersonal}`],
       jobTitle: 'BS-MS student, Earth and Environmental Sciences',
       affiliation: iiserb,
-      sameAs: [SITE.github, SITE.linkedin],
+      sameAs: [SITE.github, SITE.linkedin, SITE.orcid],
+      identifier: {
+        '@type': 'PropertyValue',
+        propertyID: 'ORCID',
+        value: '0009-0009-0054-1441',
+        url: SITE.orcid,
+      },
       knowsAbout: [
         'Land use and land cover change',
         'Urban climate',

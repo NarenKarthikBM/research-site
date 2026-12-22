@@ -8,8 +8,9 @@ export const SITE = {
   emailPersonal: 'narenkarthikbm@gmail.com',
   github: 'https://github.com/NarenKarthikBM',
   linkedin: 'https://www.linkedin.com/in/narenkarthikbm',
+  orcid: 'https://orcid.org/0009-0009-0054-1441',
   cvPath: '/Naren_Karthik_BM_CV.pdf',
   /** Thesis synopsis and mid-term report PDFs. Off until the supervisor agrees (decision 2026-12-15). */
   showThesisPdfs: false,
-  updated: '2026-12-19',
+  updated: '2026-12-22',
 } as const;

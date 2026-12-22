@@ -101,3 +101,9 @@ test('skip link targets main', () => {
   assert.ok(skip);
   assert.equal(doc.querySelector('main')?.id, 'main');
 });
+
+test('masthead links the ORCID record', () => {
+  const a = doc.querySelector('.contact a[href="https://orcid.org/0009-0009-0054-1441"]');
+  assert.ok(a, 'no ORCID link in the contact line');
+  assert.equal(norm(a.textContent), 'ORCID');
+});
